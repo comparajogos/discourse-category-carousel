@@ -1,0 +1,11 @@
+{
+  "name": "Compara Jogos Category Carousel",
+  "component": true,
+  "authors": "Compara Jogos",
+  "about_url": "https://github.com/comparajogos/discourse-category-carousel",
+  "license_url": "https://github.com/comparajogos/discourse-category-carousel/blob/main/LICENSE",
+  "theme_version": "1.0.0",
+  "minimum_discourse_version": "3.6.0.beta1",
+  "maximum_discourse_version": null,
+  "assets": {}
+}
