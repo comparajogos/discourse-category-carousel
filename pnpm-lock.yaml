@@ -22,6 +22,15 @@ importers:
       stylelint:
         specifier: 17.4.0
         version: 17.4.0(supports-color@10.2.2)(typescript@5.9.3)
+      stylelint-config-standard:
+        specifier: 40.0.0
+        version: 40.0.0(stylelint@17.4.0(supports-color@10.2.2)(typescript@5.9.3))
+      stylelint-config-standard-scss:
+        specifier: 17.0.0
+        version: 17.0.0(postcss@8.5.26)(stylelint@17.4.0(supports-color@10.2.2)(typescript@5.9.3))
+      stylelint-scss:
+        specifier: 7.2.0
+        version: 7.2.0(stylelint@17.4.0(supports-color@10.2.2)(typescript@5.9.3))
 
 packages:
   "@babel/code-frame@7.29.7":
