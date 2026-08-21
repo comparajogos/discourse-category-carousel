@@ -1,6 +1,7 @@
 en:
   category_carousel:
     category_with_activity: "%{categoryName}, %{count} new or unread topics"
+    clear: "Clear"
     label: "Categories"
     remove_filter: "Remove %{categoryName} filter"
     remove_filter_with_activity: "Remove %{categoryName} filter, %{count} new or unread topics"

@@ -144,6 +144,10 @@ export default class CjCategoryCarousel extends Component {
     return this.args.category?.description_text?.trim();
   }
 
+  get clearUrl() {
+    return this.filteredUrl(null);
+  }
+
   filteredUrl(category) {
     const filterType = this.filterType;
     let url;
@@ -266,13 +270,28 @@ export default class CjCategoryCarousel extends Component {
             {{/each}}
           </DHorizontalOverflowNav>
 
-          {{#if this.activeDescription}}
-            <p
-              id="cj-category-carousel-description"
-              class="cj-category-carousel__description"
-            >
-              {{this.activeDescription}}
-            </p>
+          {{#if @category}}
+            <div class="cj-category-carousel__context">
+              {{#if this.activeDescription}}
+                <p
+                  id="cj-category-carousel-description"
+                  class="cj-category-carousel__description"
+                >
+                  {{this.activeDescription}}
+                </p>
+              {{/if}}
+              <a
+                href={{this.clearUrl}}
+                class="cj-category-carousel__clear"
+                aria-label={{i18n
+                  (themePrefix "category_carousel.remove_filter")
+                  categoryName=@category.name
+                }}
+              >
+                <span aria-hidden="true">×</span>
+                {{i18n (themePrefix "category_carousel.clear")}}
+              </a>
+            </div>
           {{/if}}
         </div>
       </div>

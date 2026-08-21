@@ -94,19 +94,22 @@ acceptance("Compara Jogos category carousel", function (needs) {
         "the selected category description is shown"
       );
     assert
+      .dom(".cj-category-carousel__clear")
+      .hasText("Clear")
+      .hasAttribute("href", "/latest")
+      .hasAttribute("aria-label", `Remove ${category.name} filter`);
+    assert
       .dom(
         `.cj-category-carousel__link[data-category-id="${category.id}"] .d-icon-xmark`
       )
       .doesNotExist("the pushed state does not add a visual remove icon");
 
-    await click(
-      `.cj-category-carousel__link[data-category-id="${category.id}"]`
-    );
+    await click(".cj-category-carousel__clear");
 
     assert.strictEqual(
       currentURL(),
       "/latest",
-      "clicking it clears the filter"
+      "the description action clears the filter"
     );
   });
 });
