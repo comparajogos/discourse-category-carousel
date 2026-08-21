@@ -144,10 +144,6 @@ export default class CjCategoryCarousel extends Component {
     return this.args.category?.description_text?.trim();
   }
 
-  get clearUrl() {
-    return this.filteredUrl(null);
-  }
-
   filteredUrl(category) {
     const filterType = this.filterType;
     let url;
@@ -182,7 +178,10 @@ export default class CjCategoryCarousel extends Component {
         <span class="cj-category-carousel__title" aria-hidden="true">
           {{i18n (themePrefix "category_carousel.label")}}
         </span>
-        <div class="cj-category-carousel__content">
+        <div
+          class="cj-category-carousel__content
+            {{if @category 'is-category-selected'}}"
+        >
           <DHorizontalOverflowNav
             @ariaLabel={{i18n (themePrefix "category_carousel.label")}}
             class="cj-category-carousel__list"
@@ -270,27 +269,14 @@ export default class CjCategoryCarousel extends Component {
             {{/each}}
           </DHorizontalOverflowNav>
 
-          {{#if @category}}
+          {{#if this.activeDescription}}
             <div class="cj-category-carousel__context">
-              {{#if this.activeDescription}}
-                <p
-                  id="cj-category-carousel-description"
-                  class="cj-category-carousel__description"
-                >
-                  {{this.activeDescription}}
-                </p>
-              {{/if}}
-              <a
-                href={{this.clearUrl}}
-                class="cj-category-carousel__clear"
-                aria-label={{i18n
-                  (themePrefix "category_carousel.remove_filter")
-                  categoryName=@category.name
-                }}
+              <p
+                id="cj-category-carousel-description"
+                class="cj-category-carousel__description"
               >
-                {{dIcon "xmark"}}
-                {{i18n (themePrefix "category_carousel.clear")}}
-              </a>
+                {{this.activeDescription}}
+              </p>
             </div>
           {{/if}}
         </div>

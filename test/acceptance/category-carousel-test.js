@@ -30,6 +30,12 @@ acceptance("Compara Jogos category carousel", function (needs) {
     await visit("/latest");
 
     assert.true(exists(".cj-category-carousel"), "the category rail renders");
+    assert
+      .dom(".cj-category-carousel__content")
+      .doesNotHaveClass(
+        "is-category-selected",
+        "the unfiltered rail exposes its state"
+      );
     assert.dom(".cj-category-carousel__title").hasText("Categories");
     assert
       .dom(".cj-category-carousel__title a")
@@ -50,7 +56,7 @@ acceptance("Compara Jogos category carousel", function (needs) {
       .doesNotExist("the Categories tab is removed");
   });
 
-  test("selecting and clearing a category preserves the list filter", async function (assert) {
+  test("selecting and reselecting a category preserves the list filter", async function (assert) {
     const category = Site.current().categoriesList.find(({ id }) => id === 1);
     category.set("description_text", "The category description.");
     updateCurrentUser({ sidebar_category_ids: [category.id] });
@@ -76,6 +82,9 @@ acceptance("Compara Jogos category carousel", function (needs) {
       "the category list loaded"
     );
     assert
+      .dom(".cj-category-carousel__content")
+      .hasClass("is-category-selected", "the filtered rail exposes its state");
+    assert
       .dom(`.cj-category-carousel__link[data-category-id="${category.id}"]`)
       .hasClass("active")
       .hasAttribute("aria-current", "page")
@@ -95,21 +104,21 @@ acceptance("Compara Jogos category carousel", function (needs) {
       );
     assert
       .dom(".cj-category-carousel__clear")
-      .hasText("Clear")
-      .hasAttribute("href", "/latest")
-      .hasAttribute("aria-label", `Remove ${category.name} filter`);
+      .doesNotExist("the description has no redundant clear action");
     assert
       .dom(
         `.cj-category-carousel__link[data-category-id="${category.id}"] .d-icon-xmark`
       )
       .doesNotExist("the pushed state does not add a visual remove icon");
 
-    await click(".cj-category-carousel__clear");
+    await click(
+      `.cj-category-carousel__link[data-category-id="${category.id}"]`
+    );
 
     assert.strictEqual(
       currentURL(),
       "/latest",
-      "the description action clears the filter"
+      "the selected category pill clears the filter"
     );
   });
 });

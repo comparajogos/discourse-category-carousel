@@ -1,7 +1,6 @@
 pt_BR:
   category_carousel:
     category_with_activity: "%{categoryName}, %{count} tópicos novos ou não lidos"
-    clear: "Limpar"
     label: "Categorias"
     remove_filter: "Remover filtro de %{categoryName}"
     remove_filter_with_activity: "Remover filtro de %{categoryName}, %{count} tópicos novos ou não lidos"
