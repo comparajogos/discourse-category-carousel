@@ -288,7 +288,7 @@ export default class CjCategoryCarousel extends Component {
                   categoryName=@category.name
                 }}
               >
-                <span aria-hidden="true">×</span>
+                {{dIcon "xmark"}}
                 {{i18n (themePrefix "category_carousel.clear")}}
               </a>
             </div>

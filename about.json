@@ -7,5 +7,8 @@
   "theme_version": "1.0.0",
   "minimum_discourse_version": "3.6.0.beta1",
   "maximum_discourse_version": null,
-  "assets": {}
+  "assets": {},
+  "modifiers": {
+    "svg_icons": ["xmark"]
+  }
 }

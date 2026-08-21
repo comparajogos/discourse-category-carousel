@@ -18,40 +18,11 @@
 
   .horizontal-overflow-nav__scroll-left,
   .horizontal-overflow-nav__scroll-right {
-    color: var(--primary);
-    background: transparent;
-
-    /* Core stretches the navigator from top to bottom and lets the 16px icon
-     * set its width. A radius on that 16 × 44px parent therefore paints a tall
-     * oval. Keep the full-height hit area and fade, but put the visible surface
-     * on an explicitly square icon box. */
-
-    .d-icon {
-      box-sizing: content-box;
-      width: 1rem;
-      height: 1rem;
-      margin-block-end: 0;
-      padding: var(--space-2);
-      background: var(--fade-color);
-      border-radius: 999px;
-      transition: background-color 150ms ease-out;
-    }
-
-    &:hover .d-icon {
-      background: color-mix(in oklch, var(--fade-color), var(--primary) 8%);
-    }
-
-    &:focus-visible {
-      outline: 0;
-
-      .d-icon {
-        box-shadow: var(
-          --cj-focus-ring,
-          0 0 0 2px var(--secondary),
-          0 0 0 4px var(--tertiary)
-        );
-      }
-    }
+    /* Core owns the control's full-height hit target, edge fade, caret colour,
+     * disabled transition, and RTL behavior. Only align its opaque edge with
+     * the rail's actual surface instead of repainting the caret as a custom
+     * circular button. */
+    background-color: var(--fade-color);
   }
 }
 
