@@ -145,6 +145,15 @@ export default class CjCategoryCarousel extends Component {
   }
 
   filteredUrl(category) {
+    // Ajuda opens on the guide index. Its list tabs still use explicit filters.
+    if (
+      category?.id === 32 &&
+      category.doc_category_index?.length &&
+      !this.args.tag
+    ) {
+      return category.url;
+    }
+
     const filterType = this.filterType;
     let url;
 
