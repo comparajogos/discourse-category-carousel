@@ -1,6 +1,9 @@
 import getURL from "discourse/lib/get-url";
 import { getCategoryAndTagUrl } from "discourse/lib/url";
-import { isNone } from "./tag-names";
+
+export function isNone(tag) {
+  return tag?.name === "none";
+}
 
 /** Keeps the list's current filter, and Top's period, across a scope change. */
 export default function filteredUrl({

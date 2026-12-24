@@ -30,8 +30,7 @@ semantics.
 ## Installation
 
 Install this repository as a theme component and attach it to the active forum
-theme. The `tag_names` setting names tags that are not games. No category
-duplication is required; the carousel reads the
+theme. No settings or category duplication are required; the carousel reads the
 categories already available to the current user from Discourse.
 
 Category prefixes follow each category's native Discourse configuration:

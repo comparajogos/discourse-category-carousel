@@ -259,6 +259,14 @@
     background: none;
   }
 
+  .d-select__chip .discourse-tag {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: inherit;
+    text-overflow: ellipsis;
+  }
+
   .d-select__chip:not(:first-child)::before {
     content: "+";
     margin-inline: 0.125em;
@@ -272,12 +280,6 @@
   @media (width >= 80rem) {
     width: 10.5rem;
   }
-}
-
-/* A game's description is its name, which the row already shows. */
-.d-select__option:has(.cj-tag-filter__name.is-description)
-  .d-select__option-description {
-  display: none;
 }
 
 .cj-category-carousel__context .cj-tag-filter {

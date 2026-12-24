@@ -37,20 +37,19 @@ RSpec.describe "Tag filter" do
 
       pick("SETI: Busca por Inteligência Extraterrestre")
       expect_topics(match, game_only)
-      expect(find(".cj-tag-filter")).to have_text("SETI")
-      expect(find(".cj-tag-filter")).to have_no_text("Busca por")
+      expect(find(".cj-tag-filter")).to have_text(game.name)
 
-      pick("Arquivos")
+      pick("arquivo")
       expect(page).to have_current_path(
         "/tags/intersection/#{game.name}/arquivo?category=#{category.id}",
       )
       expect_topics(match)
       expect(page).to have_css(".cj-category-carousel__link.active", text: "Regras")
 
-      pick("Arquivos")
+      pick("arquivo")
       expect_topics(match, game_only)
 
-      pick("SETI")
+      pick(game.name)
       expect(page).to have_current_path("#{category.url}/l/latest")
       expect(page).to have_css(".cj-tag-filter[data-value='']")
     end
@@ -85,11 +84,11 @@ RSpec.describe "Tag filter" do
       Fabricate.times(4, :topic, tags: [files, Fabricate(:tag, name: "video")])
       Tag.ensure_consistency!
       visit("/tags/intersection/arquivo/#{game.name}")
-      expect(find(".cj-tag-filter")).to have_text("SETI")
-      pick("Arquivos")
+      expect(find(".cj-tag-filter")).to have_text(game.name)
+      pick("arquivo")
       expect_topics(match, game_only, elsewhere)
       expect(page).to have_current_path("/tag/#{game.slug_for_url}/#{game.id}/l/latest")
-      expect(find(".cj-tag-filter")).to have_text("SETI")
+      expect(find(".cj-tag-filter")).to have_text(game.name)
     end
 
     it "keeps one tag when its synonym is picked" do
@@ -103,10 +102,19 @@ RSpec.describe "Tag filter" do
     end
   end
 
+  it "finds a game by the name it goes by" do
+    visit("/latest")
+    find(".cj-tag-filter").click
+    # Filled at once, as a first letter alone would already list the game.
+    find(".cj-tag-filter input").set("SETI: Busca por Inteligência")
+    find("[role=option]", text: "SETI: Busca por Inteligência Extraterrestre").click
+    expect_topics(match, game_only, elsewhere)
+  end
+
   it "gives the focus back to the filter after a pick" do
     visit("/latest")
-    pick("Arquivos")
-    expect(page).to have_css(".cj-tag-filter", text: "Arquivos")
+    pick("arquivo")
+    expect(page).to have_css(".cj-tag-filter", text: "arquivo")
     expect(page).to have_css(".cj-tag-filter:focus, .cj-tag-filter :focus")
     expect(page).to have_no_css("[role=option]")
   end

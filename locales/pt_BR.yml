@@ -8,7 +8,3 @@ pt_BR:
     add: "Adicionar jogo ou tag"
     label: "Tags"
     prompt: "Filtrar por jogo ou tag"
-    untagged: "Sem tags"
-  theme_metadata:
-    settings:
-      tag_names: "Nomes das tags que não são jogos, no formato tag:Nome."

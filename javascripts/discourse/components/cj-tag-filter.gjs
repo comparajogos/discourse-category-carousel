@@ -4,11 +4,9 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { modifier } from "ember-modifier";
 import DiscourseURL from "discourse/lib/url";
-import dConcatClass from "discourse/ui-kit/helpers/d-concat-class";
 import DSelectTagFilter from "discourse/ui-kit/select/recipes/tags/d-select-tag-filter";
 import { i18n } from "discourse-i18n";
-import filteredUrl from "../lib/filtered-url";
-import { displayName, isNone, shortName } from "../lib/tag-names";
+import filteredUrl, { isNone } from "../lib/filtered-url";
 
 /** Core's tag filter, holding every tag of the list and keeping its category. */
 export default class CjTagFilter extends Component {
@@ -26,20 +24,6 @@ export default class CjTagFilter extends Component {
       this.routeFocus.claim("cj-tag-filter", target);
     }
   });
-
-  // Core drops the description of a tag already held.
-  known = (record) =>
-    record.description
-      ? record
-      : this.tags.find(({ name }) => name === record.name) || record;
-
-  nameOf = (record) =>
-    isNone(record)
-      ? i18n(themePrefix("tag_filter.untagged"))
-      : displayName(this.known(record));
-
-  isDescription = (record) =>
-    this.nameOf(record) === this.known(record).description?.trim();
 
   get texts() {
     const prompt = i18n(themePrefix("tag_filter.prompt"));
@@ -100,22 +84,6 @@ export default class CjTagFilter extends Component {
       @showCounts={{false}}
       @texts={{this.texts}}
       @value={{this.tags}}
-    >
-      <:option as |option|>
-        <span
-          class={{dConcatClass
-            "cj-tag-filter__name"
-            (if (this.isDescription option.record) "is-description")
-          }}
-        >{{this.nameOf option.record}}</span>
-        {{#if option.record.target_tag}}
-          <span class="synonym-hint">→
-            {{this.nameOf option.record.target_tag}}</span>
-        {{/if}}
-      </:option>
-      <:selection as |option|>{{shortName
-          (this.nameOf option.record)
-        }}</:selection>
-    </DSelectTagFilter>
+    />
   </template>
 }
