@@ -1,0 +1,4 @@
+tag_names:
+  type: list
+  list_type: compact
+  default: "arquivo:Arquivos|video:Vídeos|podcast:Podcasts"

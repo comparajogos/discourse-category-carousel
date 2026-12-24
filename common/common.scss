@@ -1,6 +1,19 @@
 /* The carousel is the category entry point; keep tags and the route itself. */
 .sidebar-section[data-section-name="categories"],
-.category-breadcrumb > li:has(> .category-drop) {
+.category-breadcrumb > li:has(> .category-drop),
+.category-breadcrumb:has(.cj-tag-filter)
+  > li:has(
+    > .tag-drop,
+    > .tags-intersection-chooser,
+    > .d-select-tag-filter:not(.cj-tag-filter)
+  ),
+#main-outlet:has(.cj-category-carousel .cj-tag-filter)
+  .category-breadcrumb
+  > li:has(
+    > .tag-drop,
+    > .tags-intersection-chooser,
+    > .d-select-tag-filter:not(.cj-tag-filter)
+  ) {
   display: none;
 }
 
@@ -187,6 +200,102 @@
   -webkit-line-clamp: 1;
 }
 
+/* Core's select, drawn as one of the rail's pills. */
+.d-select__trigger.cj-tag-filter {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0 var(--space-2);
+  color: var(--primary);
+  font-size: var(--font-down-1-rem);
+  font-weight: 500;
+  line-height: 1.25rem;
+  background: var(--cj-control, var(--primary-very-low));
+  border: 0;
+  border-radius: var(--d-nav-pill-border-radius, 999px);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .d-select__chips {
+    flex-wrap: nowrap;
+    width: auto;
+  }
+
+  .d-select__placeholder {
+    color: inherit;
+  }
+
+  .d-select__chips-more {
+    flex: none;
+  }
+
+  &:not([data-value=""]) {
+    color: var(--cj-action, var(--tertiary));
+    background: color-mix(
+      in oklch,
+      var(--cj-action, var(--tertiary)) 12%,
+      transparent
+    );
+
+    .d-select__caret {
+      color: inherit;
+    }
+  }
+
+  .d-select__chip,
+  .d-select__chips-more {
+    padding: 0;
+    color: inherit;
+    background: none;
+  }
+
+  .d-select__chip:not(:first-child)::before {
+    content: "+";
+    margin-inline: 0.125em;
+  }
+}
+
+/* The input's default width pushed the list's actions onto a second row. */
+.category-breadcrumb .cj-tag-filter[data-value=""] .d-select__input {
+  width: 5.5rem;
+
+  @media (width >= 80rem) {
+    width: 10.5rem;
+  }
+}
+
+/* A game's description is its name, which the row already shows. */
+.d-select__option:has(.cj-tag-filter__name.is-description)
+  .d-select__option-description {
+  display: none;
+}
+
+.cj-category-carousel__context .cj-tag-filter {
+  flex-shrink: 0;
+}
+
+/* Beside a description, an unset filter is its icon alone. */
+.cj-category-carousel__description + .cj-tag-filter[data-value=""] {
+  justify-content: center;
+  width: 2.5rem;
+  padding: 0;
+
+  .d-select__chips,
+  .d-select__caret {
+    display: none;
+  }
+}
+
 @media (width <= 700px) {
   .cj-category-carousel {
     flex-direction: column;
@@ -214,7 +323,17 @@
   }
 
   .cj-category-carousel__context {
+    justify-content: space-between;
     margin-block-start: var(--space-2);
+
+    &.is-tag-selected {
+      flex-wrap: wrap;
+      row-gap: var(--space-1);
+    }
+
+    &.is-tag-selected .cj-category-carousel__description {
+      flex-basis: 100%;
+    }
   }
 }
 

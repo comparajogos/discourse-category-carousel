@@ -4,3 +4,11 @@ pt_BR:
     label: "Categorias"
     remove_filter: "Remover filtro de %{categoryName}"
     remove_filter_with_activity: "Remover filtro de %{categoryName}, %{count} tópicos novos ou não lidos"
+  tag_filter:
+    add: "Adicionar jogo ou tag"
+    label: "Tags"
+    prompt: "Filtrar por jogo ou tag"
+    untagged: "Sem tags"
+  theme_metadata:
+    settings:
+      tag_names: "Nomes das tags que não são jogos, no formato tag:Nome."

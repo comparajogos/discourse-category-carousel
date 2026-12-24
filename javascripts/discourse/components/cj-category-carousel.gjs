@@ -2,16 +2,17 @@ import Component from "@glimmer/component";
 import { cached } from "@glimmer/tracking";
 import { service } from "@ember/service";
 import categoryVariables from "discourse/helpers/category-variables";
-import getURL from "discourse/lib/get-url";
 import { canDisplayCategory } from "discourse/lib/sidebar/helpers";
 import CategorySectionLink from "discourse/lib/sidebar/user/categories-section/category-section-link";
 import { applyValueTransformer } from "discourse/lib/transformer";
-import { getCategoryAndTagUrl } from "discourse/lib/url";
 import Category from "discourse/models/category";
+import { or } from "discourse/truth-helpers";
 import DHorizontalOverflowNav from "discourse/ui-kit/d-horizontal-overflow-nav";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import dReplaceEmoji from "discourse/ui-kit/helpers/d-replace-emoji";
 import { i18n } from "discourse-i18n";
+import filteredUrl from "../lib/filtered-url";
+import CjTagFilter from "./cj-tag-filter";
 
 const TOP_SIDEBAR_CATEGORIES_TO_SHOW = 5;
 
@@ -144,23 +145,29 @@ export default class CjCategoryCarousel extends Component {
     return this.args.category?.description_text?.trim();
   }
 
+  // Wider screens keep the tag filter beside the list's views.
+  get showTagFilter() {
+    return this.site.mobileView && this.siteSettings.tagging_enabled;
+  }
+
+  get tags() {
+    return [
+      this.args.tag,
+      ...(this.args.model?.additionalTags || []).map((name) => ({ name })),
+    ].filter(Boolean);
+  }
+
+  get listTags() {
+    return this.args.model?.list?.topic_list?.tags;
+  }
+
   filteredUrl(category) {
-    const filterType = this.filterType;
-    let url;
-
-    if (category || this.args.tag) {
-      const baseUrl = getCategoryAndTagUrl(category, true, this.args.tag);
-      url = `${baseUrl.replace(/\/$/, "")}/l/${filterType}`;
-    } else {
-      url = getURL(`/${filterType}`);
-    }
-
-    const period = this.router.currentRoute?.queryParams?.period;
-    if (filterType === "top" && period) {
-      url += `?period=${encodeURIComponent(period)}`;
-    }
-
-    return url;
+    return filteredUrl({
+      category,
+      tags: this.tags,
+      filterType: this.filterType,
+      period: this.router.currentRoute?.queryParams?.period,
+    });
   }
 
   <template>
@@ -269,14 +276,30 @@ export default class CjCategoryCarousel extends Component {
             {{/each}}
           </DHorizontalOverflowNav>
 
-          {{#if this.activeDescription}}
-            <div class="cj-category-carousel__context">
-              <p
-                id="cj-category-carousel-description"
-                class="cj-category-carousel__description"
-              >
-                {{this.activeDescription}}
-              </p>
+          {{#if (or this.activeDescription this.showTagFilter)}}
+            <div
+              class="cj-category-carousel__context
+                {{if @tag 'is-tag-selected'}}"
+            >
+              {{#if this.activeDescription}}
+                <p
+                  id="cj-category-carousel-description"
+                  class="cj-category-carousel__description"
+                >
+                  {{this.activeDescription}}
+                </p>
+              {{/if}}
+              {{#if this.showTagFilter}}
+                <CjTagFilter
+                  @category={{@category}}
+                  @tag={{@tag}}
+                  @additionalTags={{@model.additionalTags}}
+                  @tags={{this.listTags}}
+                  @noSubcategories={{@model.noSubcategories}}
+                  @filterType={{this.filterType}}
+                  @compact={{this.activeDescription}}
+                />
+              {{/if}}
             </div>
           {{/if}}
         </div>

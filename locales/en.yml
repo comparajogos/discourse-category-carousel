@@ -4,3 +4,11 @@ en:
     label: "Categories"
     remove_filter: "Remove %{categoryName} filter"
     remove_filter_with_activity: "Remove %{categoryName} filter, %{count} new or unread topics"
+  tag_filter:
+    add: "Add a game or tag"
+    label: "Tags"
+    prompt: "Filter by game or tag"
+    untagged: "No tags"
+  theme_metadata:
+    settings:
+      tag_names: "Names for tags that aren't games, as tag:Name."

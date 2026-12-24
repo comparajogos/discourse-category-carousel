@@ -5,7 +5,9 @@ A compact category-navigation rail for Discourse discovery topic lists.
 The component replaces redundant category entry points with one horizontal rail:
 
 - hides the Categories section in the sidebar;
-- hides the category chooser while leaving the tag chooser available;
+- hides the category and tag choosers;
+- adds a filter for one or more games or tags, beside the views on desktop and
+  in the rail on mobile;
 - removes the Categories tab from discovery navigation.
 
 The rail mirrors the category membership and ordering of Discourse's sidebar
@@ -28,7 +30,8 @@ semantics.
 ## Installation
 
 Install this repository as a theme component and attach it to the active forum
-theme. No settings or category duplication are required; the carousel reads the
+theme. The `tag_names` setting names tags that are not games. No category
+duplication is required; the carousel reads the
 categories already available to the current user from Discourse.
 
 Category prefixes follow each category's native Discourse configuration:
@@ -41,5 +44,6 @@ rail (one line on desktop, up to two on mobile) when a description exists.
 
 ## Compatibility
 
-Requires Discourse `3.6.0.beta1` or newer. The component uses public Discourse
-theme APIs and UI-kit primitives rather than copying core navigation behavior.
+Requires a Discourse build from 23 December 2026 or later. The tag filter uses
+core's experimental `DSelectTagFilter`, so check it after core updates. Install
+the matching Compara Jogos theme first.
